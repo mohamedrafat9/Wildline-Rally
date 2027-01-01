@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: c029a380f51d4cdbb086de3fa012435a
+ModelImporter:
+  serializedVersion: 22200
+  materials:
+    materialImportMode: 0
+  meshes:
+    fileIdsGeneration: 1
+    globalScale: 1
+  tangentSpace:
+    normalSmoothAngle: 12
+    normalImportMode: 1
+    tangentImportMode: 2
+    normalCalculationMode: 4
+    normalSmoothingSource: 1
+  importAnimation: 0
+  animationType: 0

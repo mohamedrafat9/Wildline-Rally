@@ -1,0 +1,23 @@
+# Restrict this repository to the editable game and its public credits.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/Assets/
+!/Packages/
+!/ProjectSettings/
+!/Documentation/
+/Documentation/*
+!/Documentation/VehicleCredits.md
+!/Media/
+/Media/*
+!/Media/*.png
+*.keystore
+*.pfx
+*.pem
+*.user
+*.log
+*.env
+.DS_Store
+Thumbs.db
+
