@@ -118,7 +118,7 @@ namespace Slipstream
             if (State != Phase.Racing) return;
             var d = Drivers[car.player-1];
             var checkpoint = d.Next == 0 ? null : gates[d.Next-1];
-            if (checkpoint) car.ResetAt(checkpoint.GridSlot(car.player), checkpoint.transform.rotation);
+            if (checkpoint) car.ResetAt(checkpoint.GridSlot(car.player), checkpoint.transform.rotation, 18f);
             else car.ResetAt(d.Grid, Quaternion.identity);
             Announce(d, checkpoint ? "BACK AT CHECKPOINT  " + d.Next : "BACK ON THE GRID");
         }

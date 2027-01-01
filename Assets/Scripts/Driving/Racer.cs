@@ -82,13 +82,14 @@ namespace Slipstream
             RecoveryRequested(this);
         }
 
-        public void ResetAt(Vector3 position, Quaternion rotation)
+        public void ResetAt(Vector3 position, Quaternion rotation, float recoverySpeed = 0f)
         {
             Prepare();
             CourseRotation = Quaternion.Euler(0, rotation.eulerAngles.y, 0);
             body.position = position;
             body.rotation = CourseRotation;
-            body.velocity = body.angularVelocity = Vector3.zero;
+            body.velocity = CourseRotation * Vector3.forward * Mathf.Clamp(recoverySpeed, 0f, topSpeed);
+            body.angularVelocity = Vector3.zero;
             floorHeight = position.y;
             boost = slow = shield = jump = steer = SpeedKph = 0f;
             Drifting = recoveryRequested = false;
@@ -118,7 +119,7 @@ namespace Slipstream
                 case PadKind.Jump:
                     if (jump > 0f) return;
                     // Give a slow approach enough momentum to clear the gap as well.
-                    velocity += forward * Mathf.Max(0f, 24f - speed);
+                    velocity += forward * Mathf.Max(0f, 30f - speed);
                     velocity.y = JumpVelocity;
                     jump = FlightTime;
                     break;
